@@ -1,0 +1,67 @@
+server:
+  port: ${PORT:8001}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+
+spring:
+  application:
+    name: ${APP_NAME:order-service}
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:order_db}?createDatabaseIfNotExist=true&useSSL=${DB_SSL:false}&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    username: ${DB_USER:order_user}
+    password: ${DB_PASSWORD:Order_DB_2026.Change.This.Password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+      idle-timeout: 30000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /docs
+
+secureshop:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:8080,http://localhost:3000}
+  services:
+    user-service:
+      base-url: ${USER_SERVICE_URL:http://127.0.0.1:3001}
+      auth-me-path: ${USER_SERVICE_AUTH_ME_PATH:/api/v1/auth/me}
+      internal-users-path: ${USER_SERVICE_INTERNAL_USERS_PATH:/api/v1/internal/users}
+      connect-timeout-ms: ${USER_SERVICE_CONNECT_TIMEOUT_MS:2000}
+      read-timeout-ms: ${USER_SERVICE_READ_TIMEOUT_MS:3000}
+    product-service:
+      base-url: ${PRODUCT_SERVICE_URL:http://127.0.0.1:8000}
+      internal-products-path: ${PRODUCT_SERVICE_INTERNAL_PRODUCTS_PATH:/api/v1/internal/products}
+      connect-timeout-ms: ${PRODUCT_SERVICE_CONNECT_TIMEOUT_MS:2000}
+      read-timeout-ms: ${PRODUCT_SERVICE_READ_TIMEOUT_MS:3000}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%X{requestId:-system}] %logger{36} - %msg%n"

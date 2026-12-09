@@ -1,0 +1,32 @@
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+!*.env.dist
+
+# Node / NestJS (user-service)
+node_modules/
+dist/
+coverage/
+
+# Python / FastAPI (product-service)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Java / Spring Boot / Maven (order-service)
+target/
+*.class
+*.jar
+*.war
+.mvn/timing.properties
+
+# IDEs y Sistema Operativo
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
