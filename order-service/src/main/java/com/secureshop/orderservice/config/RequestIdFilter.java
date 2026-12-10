@@ -14,6 +14,14 @@ import java.io.IOException;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
+/**
+ * [STRIDE - T4 (Header Injection / Log Forging), R1 (Trazabilidad) e I4 (Security Headers)]
+ * Módulo: order-service/.../config/RequestIdFilter.java
+ *
+ * - T4: Valida X-Request-Id con regex estricta ^[A-Za-z0-9._-]{1,64}$; descarta CRLF o valores largos.
+ * - R1: Propaga el identificador en SLF4J MDC y en la respuesta HTTP.
+ * - I4: Inyecta cabeceras X-Content-Type-Options, X-Frame-Options, Referrer-Policy y Cache-Control.
+ */
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RequestIdFilter extends OncePerRequestFilter {

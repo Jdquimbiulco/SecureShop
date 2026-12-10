@@ -22,8 +22,11 @@ import java.util.UUID;
 @Component
 public class UserServiceClient {
 
+    public static final String INTERNAL_API_KEY_HEADER = "X-Internal-Api-Key";
+
     private final RestClient restClient;
     private final AppProperties.UserServiceProperties properties;
+    private final String internalApiKey;
 
     public UserServiceClient(
             @Qualifier("userServiceRestClient") RestClient restClient,
@@ -31,8 +34,14 @@ public class UserServiceClient {
     ) {
         this.restClient = restClient;
         this.properties = appProperties.services().userService();
+        this.internalApiKey = appProperties.security().internalApiKey();
     }
 
+    /**
+     * [STRIDE - S1 (Token Replay), E3 (Roles en vivo) y D4 (Fail-Closed 503)]
+     * Módulo: order-service/.../client/UserServiceClient.java
+     * Introspecciona el JWT contra User Service (/api/v1/auth/me) sin compartir JWT_SECRET.
+     */
     public AuthenticatedUser validateToken(String bearerToken, String requestId) {
         try {
             AuthenticatedUser user = restClient.get()
@@ -41,7 +50,7 @@ public class UserServiceClient {
                     .retrieve()
                     .body(AuthenticatedUser.class);
 
-            if (user == null || user.userId() == null) {
+            if (user == null || user.userId() == null || user.username() == null || user.username().isBlank()) {
                 throw new UpstreamGatewayException("Respuesta inválida del servicio de autenticación");
             }
 
@@ -65,6 +74,10 @@ public class UserServiceClient {
         }
     }
 
+    /**
+     * [STRIDE - S4 / E4 (Autenticación S2S) e I2 (Minimización PII)]
+     * Envía X-Internal-Api-Key + Bearer JWT + X-Request-Id a /api/v1/internal/users/{id}.
+     */
     public InternalUserDto getUserForValidation(UUID userId, String bearerToken, String requestId) {
         String path = properties.internalUsersPath().endsWith("/")
                 ? properties.internalUsersPath() + "{id}"
@@ -73,11 +86,15 @@ public class UserServiceClient {
         try {
             InternalUserDto user = restClient.get()
                     .uri(path, userId)
-                    .headers(headers -> applyAuthHeaders(headers, bearerToken, requestId))
+                    .headers(headers -> {
+                        applyAuthHeaders(headers, bearerToken, requestId);
+                        headers.set(INTERNAL_API_KEY_HEADER, internalApiKey);
+                    })
                     .retrieve()
                     .body(InternalUserDto.class);
 
-            if (user == null || user.id() == null) {
+            // [Zero Trust - NIST SP 800-207] Validar integridad semántica de la respuesta remota
+            if (user == null || !userId.equals(user.id()) || user.username() == null || user.username().isBlank()) {
                 throw new UpstreamGatewayException("Respuesta inválida al validar el usuario en User Service");
             }
 

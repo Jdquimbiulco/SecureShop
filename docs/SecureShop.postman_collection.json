@@ -1,0 +1,427 @@
+{
+  "info": {
+    "_postman_id": "9b1d4e72-8c3a-4f21-b9a0-secureshop2026",
+    "name": "SecureShop - Pruebas Integrales (API Gateway :8080)",
+    "description": "Colección oficial de Postman para verificar funcionalmente y a nivel de seguridad (RBAC, JWT, BOLA, Aislamiento de rutas internas) los microservicios de SecureShop.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token_cliente", "value": "" },
+    { "key": "token_admin", "value": "" },
+    { "key": "token_otro_cliente", "value": "" },
+    { "key": "product_id", "value": "" },
+    { "key": "order_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Healthchecks y Seguridad del Gateway",
+      "item": [
+        {
+          "name": "1.1 Health - API Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "1.2 Health - User Service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/users"
+          }
+        },
+        {
+          "name": "1.3 Health - Product Service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/products"
+          }
+        },
+        {
+          "name": "1.4 Health - Order Service",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health/orders"
+          }
+        },
+        {
+          "name": "1.5 [Seguridad] Bloqueo Ruta Interna Users (403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/internal/users/00000000-0000-0000-0000-000000000000"
+          }
+        },
+        {
+          "name": "1.6 [Seguridad] Bloqueo Ruta Interna Products (403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/internal/products/00000000-0000-0000-0000-000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Autenticación JWT (User Service)",
+      "item": [
+        {
+          "name": "2.1 Login CLIENTE (mgomez) - Guarda token_cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('token_cliente', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"mgomez\",\n  \"password\": \"ClaveSegura2026!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "2.2 Login ADMIN (jperez) - Guarda token_admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('token_admin', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"jperez\",\n  \"password\": \"ClaveSegura2026!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "2.3 Login CLIENTE 2 (lcastro) - Guarda token_otro_cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('token_otro_cliente', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"lcastro\",\n  \"password\": \"ClaveSegura2026!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "2.4 Consultar Usuario Autenticado (/auth/me)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Usuarios y Roles (User Service)",
+      "item": [
+        {
+          "name": "3.1 Listar Usuarios (Como ADMIN)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_admin}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/users?page=1&limit=20"
+          }
+        },
+        {
+          "name": "3.2 [Seguridad RBAC] Listar Usuarios como CLIENTE (403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/users?page=1&limit=20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Productos y Categorías (Product Service)",
+      "item": [
+        {
+          "name": "4.1 Listar Productos - Guarda product_id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const list = pm.response.json();",
+                  "  if (Array.isArray(list) && list.length > 0) {",
+                  "    pm.collectionVariables.set('product_id', list[0].id);",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/products?page=1&limit=20"
+          }
+        },
+        {
+          "name": "4.2 Consultar Producto por UUID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/products/{{product_id}}"
+          }
+        },
+        {
+          "name": "4.3 Crear Producto (Como ADMIN)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_admin}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-200\",\n  \"nombre\": \"Audífonos Sony WH-1000XM5\",\n  \"descripcion\": \"Cancelación activa de ruido\",\n  \"marca\": \"Sony\",\n  \"precio_venta\": 329.99,\n  \"stock\": 12,\n  \"stock_minimo\": 2,\n  \"estado\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/products"
+          }
+        },
+        {
+          "name": "4.4 [Seguridad RBAC] Crear Producto como CLIENTE (403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-999\",\n  \"nombre\": \"Intento no autorizado\",\n  \"precio_venta\": 10.00,\n  \"stock\": 1,\n  \"stock_minimo\": 1,\n  \"estado\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Órdenes (Order Service - Orquestación y Seguridad)",
+      "item": [
+        {
+          "name": "5.1 [Seguridad] Consultar Órdenes sin JWT (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "5.2 Crear Orden (CLIENTE mgomez) - Guarda order_id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  pm.collectionVariables.set('order_id', json.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"Entregar en recepción principal\",\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "5.3 Listar Mis Órdenes (CLIENTE mgomez)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders?page=1&limit=20"
+          }
+        },
+        {
+          "name": "5.4 Consultar Orden por UUID (CLIENTE propietario)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{order_id}}"
+          }
+        },
+        {
+          "name": "5.5 [Seguridad BOLA/IDOR] Otro CLIENTE consulta orden ajena (403)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_otro_cliente}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{order_id}}"
+          }
+        },
+        {
+          "name": "5.6 [Negocio] Stock Insuficiente al Crear Orden (409)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"Prueba de validación de stock\",\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 999\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "5.7 [Seguridad Mass Assignment] Enviar unitPrice adulterado (400)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_cliente}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"Intento de manipular precio\",\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 1,\n      \"unitPrice\": 0.01\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "5.8 Confirmar Orden (Como ADMIN - Incrementa version)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_admin}}", "type": "string" }]
+            },
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"observations\": \"Orden verificada y confirmada por ADMIN\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders/{{order_id}}/status"
+          }
+        },
+        {
+          "name": "5.9 Completar Orden (Como ADMIN)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_admin}}", "type": "string" }]
+            },
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\",\n  \"observations\": \"Pedido entregado satisfactoriamente\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/orders/{{order_id}}/status"
+          }
+        },
+        {
+          "name": "5.10 Eliminar Orden Lógicamente (Solo ADMIN - 204)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{token_admin}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/orders/{{order_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,13 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
+/**
+ * [STRIDE - S1 (Introspección JWT), E2 (BFLA / RBAC) y E3 (Roles Dinámicos)]
+ * Módulo: order-service/.../security/RemoteJwtAuthInterceptor.java
+ *
+ * Intercepta toda ruta anotada con @RequireRoles, valida el token contra User Service
+ * y verifica que el usuario posea al menos uno de los roles requeridos en tiempo real.
+ */
 @Component
 public class RemoteJwtAuthInterceptor implements HandlerInterceptor {
 

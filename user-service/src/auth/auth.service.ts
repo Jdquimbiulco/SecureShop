@@ -26,11 +26,9 @@ export class AuthService implements OnModuleInit {
 
   async onModuleInit(): Promise<void> {
     /*
-     * Hash ficticio para reducir
-     * diferencias temporales entre:
-     *
-     * usuario inexistente
-     * contraseña incorrecta.
+     * [STRIDE - S2 (Spoofing / Timing Attack)]
+     * Hash Argon2id ficticio para igualar tiempos de cómputo entre
+     * usuario inexistente y contraseña errónea, evitando enumeración.
      */
     this.dummyHash = await argon2.hash(randomBytes(32).toString('hex'), {
       type: argon2.argon2id,
@@ -54,12 +52,9 @@ export class AuthService implements OnModuleInit {
     }
 
     /*
-     * IMPORTANTE:
-     *
-     * El JWT solamente identifica
-     * al usuario.
-     *
-     * NO almacena roles.
+     * [STRIDE - S1 (Token Replay) y E3 (Stale Roles)]
+     * - Incluye tokenVersion para revocación inmediata al cerrar sesión.
+     * - NO embebe roles en el JWT; se consultan siempre en vivo desde PostgreSQL.
      */
     const payload: JwtPayload = {
       sub: user.id,

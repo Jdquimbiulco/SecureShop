@@ -1,0 +1,48 @@
+name: Shift-Left Security & Integrity CI
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  order-service-security-tests:
+    name: Order Service (Spring Boot 3.4 - JUnit & DB Integrity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: order-service/pom.xml
+      - name: Ejecutar pruebas unitarias, seguridad STRIDE, restricciones SQL y rollback
+        working-directory: order-service
+        run: mvn -B test package
+
+  product-service-checks:
+    name: Product Service (FastAPI - Syntax & Config)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar compilación estática de módulos Python
+        run: python -m compileall -q product-service/app scripts/verify_e2e.py order-service/seed/seed_orders.py
+
+  user-service-build:
+    name: User Service (NestJS - TypeScript Build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: user-service/package-lock.json
+      - name: Instalar dependencias y compilar TypeScript estricto
+        working-directory: user-service
+        run: npm ci && npm run build

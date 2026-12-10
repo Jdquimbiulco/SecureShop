@@ -3,6 +3,7 @@ package com.secureshop.orderservice.service;
 import com.secureshop.orderservice.client.ProductServiceClient;
 import com.secureshop.orderservice.client.UserServiceClient;
 import com.secureshop.orderservice.domain.Order;
+import com.secureshop.orderservice.domain.OrderAuditLog;
 import com.secureshop.orderservice.domain.OrderStatus;
 import com.secureshop.orderservice.dto.AuthenticatedUser;
 import com.secureshop.orderservice.dto.CreateOrderItemRequest;
@@ -12,6 +13,7 @@ import com.secureshop.orderservice.dto.InternalUserDto;
 import com.secureshop.orderservice.dto.OrderResponse;
 import com.secureshop.orderservice.exception.BusinessConflictException;
 import com.secureshop.orderservice.exception.ForbiddenOperationException;
+import com.secureshop.orderservice.repository.OrderAuditLogRepository;
 import com.secureshop.orderservice.repository.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,6 +28,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -33,6 +36,9 @@ class OrderServiceTest {
 
     @Mock
     private OrderRepository orderRepository;
+
+    @Mock
+    private OrderAuditLogRepository orderAuditLogRepository;
 
     @Mock
     private UserServiceClient userServiceClient;
@@ -44,7 +50,12 @@ class OrderServiceTest {
 
     @BeforeEach
     void setUp() {
-        orderService = new OrderService(orderRepository, userServiceClient, productServiceClient);
+        orderService = new OrderService(
+                orderRepository,
+                orderAuditLogRepository,
+                userServiceClient,
+                productServiceClient
+        );
     }
 
     @Test
@@ -85,6 +96,7 @@ class OrderServiceTest {
         assertEquals(1, res.items().size());
         assertEquals("PROD-001", res.items().getFirst().productSku());
         assertEquals(new BigDecimal("1200.00"), res.items().getFirst().unitPrice());
+        verify(orderAuditLogRepository).save(any(OrderAuditLog.class));
     }
 
     @Test

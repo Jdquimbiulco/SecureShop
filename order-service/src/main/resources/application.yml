@@ -1,6 +1,11 @@
 server:
   port: ${PORT:8001}
   shutdown: graceful
+  # [STRIDE - D3 (Denial of Service)] Limitar tamaño máximo de cuerpo HTTP a 2MB
+  tomcat:
+    max-http-form-post-size: 2MB
+    max-swallow-size: 2MB
+  # [STRIDE - I3 (Information Disclosure)] Nunca exponer stacktraces ni detalles internos
   error:
     include-stacktrace: never
     include-message: never
@@ -12,7 +17,7 @@ spring:
     name: ${APP_NAME:order-service}
 
   datasource:
-    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:order_db}?createDatabaseIfNotExist=true&useSSL=${DB_SSL:false}&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:order_db}?useSSL=${DB_SSL:false}&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
     username: ${DB_USER:order_user}
     password: ${DB_PASSWORD:Order_DB_2026.Change.This.Password}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -32,6 +37,7 @@ spring:
           time_zone: UTC
         format_sql: false
 
+  # [STRIDE - T1 (Tampering / Mass Assignment)] Rechazar cualquier campo JSON no declarado
   jackson:
     deserialization:
       fail-on-unknown-properties: true
@@ -47,8 +53,15 @@ springdoc:
     path: /docs
 
 secureshop:
+  seed:
+    enabled: ${ENABLE_SEED:false}
+    demo-password: ${SEED_DEMO_PASSWORD:ClaveSegura2026!}
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:8080,http://localhost:3000}
+  # [STRIDE - S4 / E4] Credencial secreta para autenticación interna servicio-a-servicio
+  security:
+    internal-api-key: ${INTERNAL_API_KEY:SecureShop_Internal_S2S_Key_2026_Min32Chars}
+  # [STRIDE - D4] Timeouts cortos (2s connect / 3s read) para evitar fallos en cascada
   services:
     user-service:
       base-url: ${USER_SERVICE_URL:http://127.0.0.1:3001}

@@ -1,0 +1,505 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "SecureShop - API Gateway & Verificación STRIDE (:8080)",
+  "collectionId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+  "dateExported": "2026-12-10T15:10:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "folder-01-health",
+      "name": "1. Healthchecks (Gateway y Microservicios)",
+      "containerId": "",
+      "created": "2026-12-10T15:10:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "folder-02-auth",
+      "name": "2. Autenticación y Sesión (User Service)",
+      "containerId": "",
+      "created": "2026-12-10T15:10:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "folder-03-users",
+      "name": "3. Usuarios y Roles (User Service)",
+      "containerId": "",
+      "created": "2026-12-10T15:10:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "folder-04-products",
+      "name": "4. Productos y Categorías (Product Service)",
+      "containerId": "",
+      "created": "2026-12-10T15:10:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "folder-05-orders",
+      "name": "5. Órdenes y Auditoría (Order Service - Flujo Funcional)",
+      "containerId": "",
+      "created": "2026-12-10T15:10:00.000Z",
+      "sortNum": 50000
+    },
+    {
+      "_id": "folder-06-stride",
+      "name": "6. Verificación STRIDE (S-01 a E-04)",
+      "containerId": "",
+      "created": "2026-12-10T15:10:00.000Z",
+      "sortNum": 60000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "req-health-gateway",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-01-health",
+      "name": "Health - API Gateway",
+      "url": "http://localhost:8080/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "req-health-users",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-01-health",
+      "name": "Health - User Service (vía Gateway)",
+      "url": "http://localhost:8080/health/users",
+      "method": "GET",
+      "sortNum": 11000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "req-health-products",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-01-health",
+      "name": "Health - Product Service (vía Gateway)",
+      "url": "http://localhost:8080/health/products",
+      "method": "GET",
+      "sortNum": 12000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "req-health-orders",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-01-health",
+      "name": "Health - Order Service (vía Gateway)",
+      "url": "http://localhost:8080/health/orders",
+      "method": "GET",
+      "sortNum": 13000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "req-auth-login-cliente",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-02-auth",
+      "name": "Login CLIENTE (mgomez)",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identifier\": \"mgomez\",\n  \"password\": \"ClaveSegura2026!\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-auth-login-admin",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-02-auth",
+      "name": "Login ADMIN (jperez)",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "method": "POST",
+      "sortNum": 21000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identifier\": \"jperez\",\n  \"password\": \"ClaveSegura2026!\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-auth-login-otro-cliente",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-02-auth",
+      "name": "Login CLIENTE 2 para prueba BOLA (lcastro)",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "method": "POST",
+      "sortNum": 22000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identifier\": \"lcastro\",\n  \"password\": \"ClaveSegura2026!\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-auth-me",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-02-auth",
+      "name": "[E-03] Auth Me (Roles dinámicos en vivo desde PostgreSQL)",
+      "url": "http://localhost:8080/api/v1/auth/me",
+      "method": "GET",
+      "sortNum": 23000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_ACCESS_TOKEN" }
+    },
+    {
+      "_id": "req-auth-logout",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-02-auth",
+      "name": "[S-01] Logout (Incrementa token_version y revoca JWT)",
+      "url": "http://localhost:8080/api/v1/auth/logout",
+      "method": "POST",
+      "sortNum": 24000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_ACCESS_TOKEN" }
+    },
+    {
+      "_id": "req-users-list",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-03-users",
+      "name": "[I-01] Listar Usuarios (ADMIN - Verificar sin passwordHash)",
+      "url": "http://localhost:8080/api/v1/users?page=1&limit=20",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-products-list",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-04-products",
+      "name": "Listar Productos (Catálogo)",
+      "url": "http://localhost:8080/api/v1/products?page=1&limit=20",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_ACCESS_TOKEN" }
+    },
+    {
+      "_id": "req-products-update",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-04-products",
+      "name": "[R-04] Actualizar Precio Producto (ADMIN - Para probar Snapshot)",
+      "url": "http://localhost:8080/api/v1/products/REEMPLAZAR_UUID_PRODUCTO",
+      "method": "PATCH",
+      "sortNum": 41000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"precio_venta\": 1350.00\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-orders-create",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-05-orders",
+      "name": "1. Crear Orden (Orquestación S2S + Snapshot R-04)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"observations\": \"Pedido creado desde Thunder Client\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 2\n    }\n  ]\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-orders-list",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-05-orders",
+      "name": "2. Listar Órdenes (Paginado)",
+      "url": "http://localhost:8080/api/v1/orders?page=1&limit=20",
+      "method": "GET",
+      "sortNum": 51000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_ACCESS_TOKEN" }
+    },
+    {
+      "_id": "req-orders-get-by-id",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-05-orders",
+      "name": "3. Consultar Orden por UUID",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN",
+      "method": "GET",
+      "sortNum": 52000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_ACCESS_TOKEN" }
+    },
+    {
+      "_id": "req-orders-update-status",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-05-orders",
+      "name": "4. Actualizar Estado (ADMIN - Incrementa version)",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN/status",
+      "method": "PATCH",
+      "sortNum": 53000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"observations\": \"Confirmada por ADMIN\"\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-orders-audit",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-05-orders",
+      "name": "5. [R-03] Consultar Bitácora Inmutable de Auditoría",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN/audit",
+      "method": "GET",
+      "sortNum": 54000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-orders-delete",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-05-orders",
+      "name": "6. [R-02] Eliminación Lógica deleted_at (ADMIN - 204)",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN",
+      "method": "DELETE",
+      "sortNum": 55000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-stride-s1-noauth",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[S-01] Spoofing - Órdenes sin JWT o Token Revocado (Esperado 401)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "req-stride-s2-enum",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[S-02] Spoofing - Anti-Enumeración Login (Esperado 401 genérico)",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "method": "POST",
+      "sortNum": 61000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identifier\": \"usuario_inexistente\",\n  \"password\": \"ClaveIncorrecta123!\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-stride-s3-userid",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[S-03] Spoofing - Cliente suplanta userId ajeno en orden (Esperado 403)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "POST",
+      "sortNum": 62000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000099\",\n  \"observations\": \"Intento de suplantar otro userId\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1\n    }\n  ]\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-stride-s4-gateway-internal",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[S-04 / E-04] Bloqueo Ruta Interna en API Gateway :8080 (Esperado 403)",
+      "url": "http://localhost:8080/api/v1/internal/users/00000000-0000-0000-0000-000000000000",
+      "method": "GET",
+      "sortNum": 63000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": []
+    },
+    {
+      "_id": "req-stride-s4-direct-s2s",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[S-04 / I-02] Directo :3001/internal sin X-Internal-Api-Key (Esperado 403)",
+      "url": "http://localhost:3001/api/v1/internal/users/REEMPLAZAR_UUID_USUARIO",
+      "method": "GET",
+      "sortNum": 63500,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-stride-t1-price",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[T-01] Tampering - Manipulación de unitPrice en JSON (Esperado 400)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "POST",
+      "sortNum": 64000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"observations\": \"Intento de alterar precio\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1,\n      \"unitPrice\": 0.01\n    }\n  ]\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-stride-t2-state",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[T-02] Tampering - Transición de estado ilegal a PENDING (Esperado 409)",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN_CONFIRMADA/status",
+      "method": "PATCH",
+      "sortNum": 64500,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"PENDING\",\n  \"observations\": \"Intento de revertir estado\"\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-stride-t3-xss",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[T-03] Tampering - Inyección HTML/XSS en observations (Esperado 400)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "POST",
+      "sortNum": 65000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"observations\": \"<script>alert('xss')</script>\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1\n    }\n  ]\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-stride-t4-reqid",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[T-04 / R-01] Sanitización X-Request-Id malicioso (Ver Header de respuesta)",
+      "url": "http://localhost:8080/health/orders",
+      "method": "GET",
+      "sortNum": 65500,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "X-Request-Id", "value": "inyeccion<>invalida!!log_forging" }]
+    },
+    {
+      "_id": "req-stride-i3-error",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[I-03 / I-04] Error sin Stacktrace + Headers Seguros (Esperado 400)",
+      "url": "http://localhost:8080/api/v1/orders/no-es-un-uuid",
+      "method": "GET",
+      "sortNum": 66000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-stride-d2-pagination",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[D-02] DoS - Paginación excesiva limit=5000 (Esperado 400)",
+      "url": "http://localhost:8080/api/v1/orders?page=1&limit=5000",
+      "method": "GET",
+      "sortNum": 67000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-stride-e1-bola",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[E-01] Elevation (BOLA) - lcastro consulta orden de mgomez (Esperado 403)",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN_DE_MGOMEZ",
+      "method": "GET",
+      "sortNum": 68000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_LCASTRO" }
+    },
+    {
+      "_id": "req-stride-e2-bfla",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[E-02] Elevation (BFLA) - CLIENTE intenta confirmar orden (Esperado 403)",
+      "url": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN/status",
+      "method": "PATCH",
+      "sortNum": 69000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    }
+  ]
+}

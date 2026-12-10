@@ -47,4 +47,13 @@ export const envSchema = z.object({
   JWT_ISSUER: z.string().min(1).default('user-service'),
 
   JWT_AUDIENCE: z.string().min(1).default('secure-shop-api'),
+
+  /*
+   * [STRIDE - S4 / E4] Credencial secreta compartida exclusivamente
+   * para autenticación servicio-a-servicio en rutas /api/v1/internal/*
+   */
+  INTERNAL_API_KEY: z
+    .string()
+    .min(32, 'INTERNAL_API_KEY debe tener al menos 32 caracteres')
+    .default('SecureShop_Internal_S2S_Key_2026_Min32Chars'),
 });

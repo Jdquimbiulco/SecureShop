@@ -35,6 +35,9 @@ class Settings(BaseSettings):
 
     USER_SERVICE_TIMEOUT_SECONDS: float = 3.0
 
+    # [STRIDE - S4 / E4] Clave secreta compartida para autenticación servicio-a-servicio
+    INTERNAL_API_KEY: str = "SecureShop_Internal_S2S_Key_2026_Min32Chars"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         case_sensitive=True,

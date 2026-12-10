@@ -62,26 +62,18 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     }
 
     /*
-     * Verificación de cierre de sesión.
-     *
-     * JWT viejo:
-     * tokenVersion = 0
-     *
-     * PostgreSQL después del logout:
-     * tokenVersion = 1
+     * [STRIDE - S1 (Spoofing / Token Replay)]
+     * Revocación inmediata: si el usuario ejecutó /auth/logout o cambió clave,
+     * users.token_version en PostgreSQL es mayor que payload.tokenVersion.
      */
     if (payload.tokenVersion !== user.tokenVersion) {
       throw new UnauthorizedException('La sesión ha expirado');
     }
 
     /*
-     * Los roles NO salen del JWT.
-     *
-     * Salen de:
-     *
-     * user_roles
-     *     ↓
-     * roles
+     * [STRIDE - E3 (Elevation of Privilege)]
+     * Autorización dinámica: los roles nunca se leen del JWT, sino de las
+     * relaciones activas (estado = true) en user_roles y roles en PostgreSQL.
      */
     const roles =
       user.userRoles

@@ -56,6 +56,8 @@ services:
       JWT_EXPIRES_IN_SECONDS: ${JWT_EXPIRES_IN_SECONDS:-900}
       JWT_ISSUER: ${JWT_ISSUER:-user-service}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-secure-shop-api}
+      # [STRIDE - S-04 / E-04] Clave secreta interna servicio-a-servicio
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-SecureShop_Internal_S2S_Key_2026_Min32Chars}
     ports:
       - "127.0.0.1:3001:3001"
     healthcheck:
@@ -122,6 +124,8 @@ services:
       USER_SERVICE_URL: http://user-service:3001
       USER_SERVICE_AUTH_ME_PATH: /api/v1/auth/me
       USER_SERVICE_TIMEOUT_SECONDS: 3.0
+      # [STRIDE - S-04 / E-04] Clave secreta interna servicio-a-servicio
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-SecureShop_Internal_S2S_Key_2026_Min32Chars}
     ports:
       - "127.0.0.1:8000:8000"
     healthcheck:
@@ -136,7 +140,8 @@ services:
       - secureshop-network
 
   # ============================================================
-  # 5. BASE DE DATOS DE ÓRDENES (MySQL :3306 -> order_db)
+  # 5. BASE DE DATOS DE ÓRDENES (MySQL 8.4 :3306 -> order_db)
+  #    Inicializa PK, FK, NOT NULL, UNIQUE, CHECK y Mínimo Privilegio
   # ============================================================
   order-mysql:
     image: mysql:8.4
@@ -151,6 +156,7 @@ services:
       - "127.0.0.1:${ORDERS_DB_HOST_PORT:-3306}:3306"
     volumes:
       - order_mysql_data:/var/lib/mysql
+      - ./order-service/db/init/01-schema-and-privileges.sql:/docker-entrypoint-initdb.d/01-schema-and-privileges.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u $$MYSQL_USER --password=$$MYSQL_PASSWORD"]
       interval: 10s
@@ -163,7 +169,7 @@ services:
       - secureshop-network
 
   # ============================================================
-  # 6. ORDER SERVICE (Spring Boot :8001)
+  # 6. ORDER SERVICE (Spring Boot 3.4 :8001)
   # ============================================================
   order-service:
     build:
@@ -181,15 +187,20 @@ services:
     environment:
       APP_NAME: order-service
       PORT: 8001
+      ENABLE_SEED: ${ENABLE_SEED:-true}
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-ClaveSegura2026!}
       DB_HOST: order-mysql
       DB_PORT: 3306
       DB_NAME: ${ORDERS_DB_NAME:-order_db}
       DB_USER: ${ORDERS_DB_USER:-order_user}
       DB_PASSWORD: ${ORDERS_DB_PASSWORD:-Order_DB_2026.Change.This.Password}
       DB_SSL: "false"
-      JPA_DDL_AUTO: update
+      # [STRIDE - E-04] validate verifica el esquema sin requerir permisos DDL en order_user
+      JPA_DDL_AUTO: validate
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:3000}
       SWAGGER_ENABLED: "true"
+      # [STRIDE - S-04 / E-04] Clave secreta interna servicio-a-servicio
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-SecureShop_Internal_S2S_Key_2026_Min32Chars}
       USER_SERVICE_URL: http://user-service:3001
       USER_SERVICE_AUTH_ME_PATH: /api/v1/auth/me
       USER_SERVICE_INTERNAL_USERS_PATH: /api/v1/internal/users

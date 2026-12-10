@@ -13,6 +13,7 @@ import jakarta.persistence.Index;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
+import org.hibernate.annotations.Check;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
+@Check(constraints = "total >= 0 AND version >= 0 AND status IN ('PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED')")
 @Table(
         name = "orders",
         indexes = {
@@ -46,6 +48,7 @@ public class Order {
     private UUID userId;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "status", length = 20, nullable = false)
     private OrderStatus status = OrderStatus.PENDING;
 
@@ -55,6 +58,7 @@ public class Order {
     @Column(name = "total", precision = 14, scale = 2, nullable = false)
     private BigDecimal total = BigDecimal.ZERO;
 
+    // [STRIDE - T2 (Tampering / Race Condition)] Control de concurrencia optimista en MySQL
     @Version
     @Column(name = "version", nullable = false)
     private Integer version;
@@ -67,6 +71,7 @@ public class Order {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    // [STRIDE - R2 (Repudiation / Anti-Forensics)] Eliminación lógica preservando evidencia
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 

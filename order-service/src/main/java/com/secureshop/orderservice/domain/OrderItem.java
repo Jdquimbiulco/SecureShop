@@ -12,6 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import org.hibernate.annotations.Check;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -19,6 +20,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
+@Check(constraints = "quantity > 0 AND unit_price > 0 AND subtotal > 0")
 @Table(
         name = "order_items",
         uniqueConstraints = {

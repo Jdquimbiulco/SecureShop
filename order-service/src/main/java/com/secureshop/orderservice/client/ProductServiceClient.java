@@ -16,6 +16,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Component
@@ -23,6 +24,7 @@ public class ProductServiceClient {
 
     private final RestClient restClient;
     private final AppProperties.ProductServiceProperties properties;
+    private final String internalApiKey;
 
     public ProductServiceClient(
             @Qualifier("productServiceRestClient") RestClient restClient,
@@ -30,8 +32,14 @@ public class ProductServiceClient {
     ) {
         this.restClient = restClient;
         this.properties = appProperties.services().productService();
+        this.internalApiKey = appProperties.security().internalApiKey();
     }
 
+    /**
+     * [STRIDE - S4 (Autenticación S2S), T1 (Integridad de precios) y D4 (Fail-Closed)]
+     * Módulo: order-service/.../client/ProductServiceClient.java
+     * Consulta /api/v1/internal/products/{id} enviando X-Internal-Api-Key + JWT.
+     */
     public InternalProductDto getProductForValidation(UUID productId, String bearerToken, String requestId) {
         String path = properties.internalProductsPath().endsWith("/")
                 ? properties.internalProductsPath() + "{id}"
@@ -42,6 +50,7 @@ public class ProductServiceClient {
                     .uri(path, productId)
                     .headers(headers -> {
                         headers.set(HttpHeaders.AUTHORIZATION, "Bearer " + bearerToken);
+                        headers.set(UserServiceClient.INTERNAL_API_KEY_HEADER, internalApiKey);
                         if (requestId != null && !requestId.isBlank()) {
                             String safeId = requestId.length() > 64 ? requestId.substring(0, 64) : requestId;
                             headers.set(RequestIdFilter.REQUEST_ID_HEADER, safeId);
@@ -50,7 +59,14 @@ public class ProductServiceClient {
                     .retrieve()
                     .body(InternalProductDto.class);
 
-            if (product == null || product.id() == null || product.precioVenta() == null) {
+            // [Zero Trust - NIST SP 800-207] Validar consistencia de ID, SKU, nombre, stock y precio positivo
+            if (product == null
+                    || !productId.equals(product.id())
+                    || product.sku() == null || product.sku().isBlank()
+                    || product.nombre() == null || product.nombre().isBlank()
+                    || product.precioVenta() == null
+                    || product.precioVenta().compareTo(BigDecimal.ZERO) <= 0
+                    || product.stock() < 0) {
                 throw new UpstreamGatewayException("Respuesta inválida de Product Service");
             }
 
