@@ -36,6 +36,8 @@ SecureShop/
 ├── docs/
 │   ├── Evidencias_Pruebas.md   # Registro reproducible de resultados y evidencias de pruebas
 │   ├── Guia_Pruebas_Postman.md # Guía paso a paso para Postman
+│   ├── Guia_Pruebas_ThunderClient.md # Guía paso a paso de las 24 pruebas STRIDE
+│   ├── postman-collection_SecureShop.json # 35 peticiones STRIDE en formato Postman 2.1.0 (importable en Thunder Client)
 │   ├── SecureShop.postman_collection.json
 │   └── thunder-collection_SecureShop.json
 └── .github/workflows/
@@ -188,4 +190,4 @@ curl -s -X POST http://localhost:8080/api/v1/orders \
    - **Modelado STRIDE + CWE:** `STRIDE.md`
    - **Evidencias reproducibles de pruebas:** `docs/Evidencias_Pruebas.md`
    - **Swagger UI interactivo:** User Service (`http://localhost:3001/docs`), Product Service (`http://localhost:8000/docs`), Order Service (`http://localhost:8001/docs`)
-   - **Colecciones API:** `docs/thunder-collection_SecureShop.json` (Thunder Client) y `docs/SecureShop.postman_collection.json` + `docs/Guia_Pruebas_Postman.md` (Postman)
+   - **Colecciones API:** `docs/postman-collection_SecureShop.json` (35 peticiones STRIDE en formato Postman 2.1.0, importable en Thunder Client y Postman; ver `docs/Guia_Pruebas_ThunderClient.md`), `docs/thunder-collection_SecureShop.json` (formato nativo de Thunder Client) y `docs/SecureShop.postman_collection.json` + `docs/Guia_Pruebas_Postman.md` (flujo funcional en Postman)

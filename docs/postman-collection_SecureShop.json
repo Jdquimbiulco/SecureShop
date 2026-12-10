@@ -1,0 +1,1333 @@
+{
+  "info": {
+    "_postman_id": "0d8dfb85-a5df-5508-be3a-0abb794ea46c",
+    "name": "SecureShop — Pruebas STRIDE (24 controles)",
+    "description": "Colección Postman 2.1.0 generada desde la colección Thunder Client de SecureShop. Importable en Thunder Client, Postman y el plugin de JetBrains. Reemplaza los textos PEGAR_AQUI_... y REEMPLAZAR_... antes de ejecutar.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "id": "113d2ca7-037f-5d6b-bedf-798286afc1f7",
+      "name": "1. Healthchecks (Gateway y Microservicios)",
+      "item": [
+        {
+          "id": "1902f8dc-46af-50c5-82fc-aba9f036a82d",
+          "name": "Health - API Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "health"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "f34089bb-58bd-5dc2-9304-86f8005e79ef",
+          "name": "Health - User Service (vía Gateway)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/health/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "health",
+                "users"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "d72ca99b-b7a3-514c-8ef1-60ed213266dc",
+          "name": "Health - Product Service (vía Gateway)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/health/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "health",
+                "products"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "1db947c3-c0d0-5c8f-b3eb-51f4058bf203",
+          "name": "Health - Order Service (vía Gateway)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/health/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "health",
+                "orders"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "82443324-25ca-5ed0-82c4-21735ad8fac9",
+      "name": "2. Autenticación y Sesión (User Service)",
+      "item": [
+        {
+          "id": "1b94fc30-0670-5283-aa68-01e8e3119588",
+          "name": "Login CLIENTE (mgomez)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"mgomez\",\n  \"password\": \"ClaveSegura2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "2e4c2ced-f0b2-593d-8c64-a52617662c1f",
+          "name": "Login ADMIN (jperez)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"jperez\",\n  \"password\": \"ClaveSegura2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "890706b3-5448-57e1-a06d-8913a5deb1d2",
+          "name": "Login CLIENTE 2 para prueba BOLA (lcastro)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"lcastro\",\n  \"password\": \"ClaveSegura2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "bd9c0fba-4969-59c6-9587-6c8f9dd0cb58",
+          "name": "[E-03] Auth Me (Roles dinámicos en vivo desde PostgreSQL)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_ACCESS_TOKEN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "a19d8139-b214-5c38-8ec6-fd1c338e2bd4",
+          "name": "[S-01] Logout (Incrementa token_version y revoca JWT)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_ACCESS_TOKEN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "9da32b33-c5b6-5f9b-abcd-c29040a7ad0d",
+      "name": "3. Usuarios y Roles (User Service)",
+      "item": [
+        {
+          "id": "2a7cc2b7-6508-5b75-87a4-642a0767ab0e",
+          "name": "[I-01] Listar Usuarios (ADMIN - Verificar sin passwordHash)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/users?page=1&limit=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "109ac6e8-f5e2-52fc-b05f-24e225f62d01",
+      "name": "4. Productos y Categorías (Product Service)",
+      "item": [
+        {
+          "id": "a294def0-d62b-5737-a193-1cc6a3aa98a9",
+          "name": "Listar Productos (Catálogo)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/products?page=1&limit=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_ACCESS_TOKEN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "091250e2-3b54-5c0e-8398-2a407fff7bd4",
+          "name": "[R-04] Actualizar Precio Producto (ADMIN - Para probar Snapshot)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/products/REEMPLAZAR_UUID_PRODUCTO",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "products",
+                "REEMPLAZAR_UUID_PRODUCTO"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"precio_venta\": 1350.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "18fcd108-2e9d-5964-ab18-191fa9bdd424",
+      "name": "5. Órdenes y Auditoría (Order Service - Flujo Funcional)",
+      "item": [
+        {
+          "id": "3b752563-3758-5119-bf33-52efe3579131",
+          "name": "1. Crear Orden (Orquestación S2S + Snapshot R-04)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Request-Id",
+                "value": "demo-defensa-01",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"Pedido creado desde Thunder Client\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "e7a5d2cb-066c-58c5-919e-1eaff8dfa666",
+          "name": "2. Listar Órdenes (Paginado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders?page=1&limit=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_ACCESS_TOKEN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "8fdb1662-59d9-5515-aefc-03289f7ef99e",
+          "name": "3. Consultar Orden por UUID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_ACCESS_TOKEN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "ba4610c6-1ee3-5c2b-9d94-f13dc17ed676",
+          "name": "4. Actualizar Estado (ADMIN - Incrementa version)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN",
+                "status"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"observations\": \"Confirmada por ADMIN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "1a325eb4-669d-56bc-a1de-da9f158eacf5",
+          "name": "5. [R-03] Consultar Bitácora Inmutable de Auditoría",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN/audit",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN",
+                "audit"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "48797e83-61ad-5b40-ad81-fac06c7cc417",
+          "name": "6. [R-02] Eliminación Lógica deleted_at (ADMIN - 204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "id": "bc73d146-fb63-5339-8238-33dcacad35aa",
+      "name": "6. Verificación STRIDE (S-01 a E-04)",
+      "item": [
+        {
+          "id": "45cdb771-9919-5ef8-aef0-79078b90875c",
+          "name": "[S-01] Spoofing - Órdenes SIN JWT (Esperado 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "c62e15e2-4095-51ed-99ec-4cff03bb4145",
+          "name": "[S-01] Spoofing - Reutilizar TOKEN_LCASTRO tras logout (Esperado 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_LCASTRO_REVOCADO",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "685937c4-e06a-55ad-9165-eadde69e5888",
+          "name": "[S-02] Spoofing - Anti-Enumeración Login (Esperado 401 genérico)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"usuario_inexistente\",\n  \"password\": \"ClaveIncorrecta123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "9d536c31-3f56-573c-ba00-67aad177b60c",
+          "name": "[S-03] Spoofing - Cliente suplanta userId ajeno en orden (Esperado 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"00000000-0000-4000-8000-000000000099\",\n  \"observations\": \"Intento de suplantar otro userId\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "0c3a679e-9f2c-570f-8f8e-1a9155bd4e9a",
+          "name": "[S-04 / E-04] Bloqueo Ruta Interna en API Gateway :8080 (Esperado 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/internal/users/00000000-0000-0000-0000-000000000000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "internal",
+                "users",
+                "00000000-0000-0000-0000-000000000000"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "15a19e06-b1ad-5f1d-be19-5bd33f678994",
+          "name": "[S-04 / I-02] Directo :3001/internal sin X-Internal-Api-Key (Esperado 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/internal/users/REEMPLAZAR_UUID_USUARIO",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "internal",
+                "users",
+                "REEMPLAZAR_UUID_USUARIO"
+              ],
+              "port": "3001"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "0287e543-c465-505a-88f0-dfad85c06ec6",
+          "name": "[T-01] Tampering - Manipulación de unitPrice en JSON (Esperado 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"Intento de alterar precio\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1,\n      \"unitPrice\": 0.01\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "1b7a163a-eac2-5758-9c22-7da003a21ad0",
+          "name": "[T-02] Tampering - Transición de estado ilegal a PENDING (Esperado 409)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN_CONFIRMADA/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN_CONFIRMADA",
+                "status"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PENDING\",\n  \"observations\": \"Intento de revertir estado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "696b4ada-24dc-529e-bd07-a813b5c6308f",
+          "name": "[T-03] Tampering - Inyección HTML/XSS en observations (Esperado 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"<script>alert('xss')</script>\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "efc3f67f-f8b8-535a-ad1f-341420619978",
+          "name": "[T-04 / R-01] Sanitización X-Request-Id malicioso (Ver Header de respuesta)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Request-Id",
+                "value": "inyeccion<>invalida!!log_forging",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/health/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "health",
+                "orders"
+              ],
+              "port": "8080"
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "58b663e7-0136-5405-9d91-5786fd25dc19",
+          "name": "[I-03 / I-04] Error sin Stacktrace + Headers Seguros (Esperado 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/no-es-un-uuid",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "no-es-un-uuid"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "5437fd27-8a3b-5e4f-9794-40cb9d468dd0",
+          "name": "[D-02] DoS - Paginación excesiva limit=5000 (Esperado 400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders?page=1&limit=5000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5000"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "d93d8a0a-0e8a-5499-a6e7-edb8f97c10c9",
+          "name": "[E-01] Elevation (BOLA) - lcastro consulta orden de mgomez (Esperado 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN_DE_MGOMEZ",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN_DE_MGOMEZ"
+              ],
+              "port": "8080"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_LCASTRO",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "86ee305c-6ced-5a03-92ae-b805e501ca58",
+          "name": "[E-02] Elevation (BFLA) - CLIENTE intenta confirmar orden (Esperado 403)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders/REEMPLAZAR_UUID_ORDEN/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders",
+                "REEMPLAZAR_UUID_ORDEN",
+                "status"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "17e391b9-e2b0-536c-8085-9c34a1e9377d",
+          "name": "[D-01] DoS - Rate Limit Login (pulsar Enviar 6+ veces, Esperado 429)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"usuario_inexistente\",\n  \"password\": \"ClaveIncorrecta123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "e3133ed4-63e4-542f-a693-4a43be5f628a",
+          "name": "[I-02] Directo :3001/internal CON X-Internal-Api-Key (Esperado 200, solo id/username/estado)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Internal-Api-Key",
+                "value": "SecureShop_Internal_S2S_Key_2026_Min32Chars",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3001/api/v1/internal/users/REEMPLAZAR_UUID_USUARIO_MGOMEZ",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "internal",
+                "users",
+                "REEMPLAZAR_UUID_USUARIO_MGOMEZ"
+              ],
+              "port": "3001"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_ADMIN",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "id": "23e2b6a5-53d3-5d94-97dd-ed648c8eaa30",
+          "name": "[D-04] Fail-Closed - Crear Orden con product-service detenido (Esperado 503)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "orders"
+              ],
+              "port": "8080"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observations\": \"Prueba de caída de Product Service\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

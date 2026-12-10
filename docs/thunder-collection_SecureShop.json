@@ -1,4 +1,5 @@
 {
+  "client": "Thunder Client",
   "clientName": "Thunder Client",
   "collectionName": "SecureShop - API Gateway & Verificación STRIDE (:8080)",
   "collectionId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
@@ -228,7 +229,10 @@
       "sortNum": 50000,
       "created": "2026-12-10T15:10:00.000Z",
       "modified": "2026-12-10T15:10:00.000Z",
-      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "X-Request-Id", "value": "demo-defensa-01" }
+      ],
       "body": {
         "type": "json",
         "raw": "{\n  \"observations\": \"Pedido creado desde Thunder Client\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 2\n    }\n  ]\n}",
@@ -310,13 +314,26 @@
       "_id": "req-stride-s1-noauth",
       "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
       "containerId": "folder-06-stride",
-      "name": "[S-01] Spoofing - Órdenes sin JWT o Token Revocado (Esperado 401)",
+      "name": "[S-01] Spoofing - Órdenes SIN JWT (Esperado 401)",
       "url": "http://localhost:8080/api/v1/orders",
       "method": "GET",
       "sortNum": 60000,
       "created": "2026-12-10T15:10:00.000Z",
       "modified": "2026-12-10T15:10:00.000Z",
       "headers": []
+    },
+    {
+      "_id": "req-stride-s1-replay",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[S-01] Spoofing - Reutilizar TOKEN_LCASTRO tras logout (Esperado 401)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "GET",
+      "sortNum": 60500,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_LCASTRO_REVOCADO" }
     },
     {
       "_id": "req-stride-s2-enum",
@@ -497,6 +514,56 @@
       "body": {
         "type": "json",
         "raw": "{\n  \"status\": \"CONFIRMED\"\n}",
+        "form": []
+      },
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
+    },
+    {
+      "_id": "req-stride-d1-ratelimit",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[D-01] DoS - Rate Limit Login (pulsar Enviar 6+ veces, Esperado 429)",
+      "url": "http://localhost:8080/api/v1/auth/login",
+      "method": "POST",
+      "sortNum": 69500,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"identifier\": \"usuario_inexistente\",\n  \"password\": \"ClaveIncorrecta123!\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "req-stride-i2-withkey",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[I-02] Directo :3001/internal CON X-Internal-Api-Key (Esperado 200, solo id/username/estado)",
+      "url": "http://localhost:3001/api/v1/internal/users/REEMPLAZAR_UUID_USUARIO_MGOMEZ",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [
+        { "name": "X-Internal-Api-Key", "value": "SecureShop_Internal_S2S_Key_2026_Min32Chars" }
+      ],
+      "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_ADMIN" }
+    },
+    {
+      "_id": "req-stride-d4-failclosed",
+      "colId": "7f3a1c80-5e4b-4d9a-9f12-secureshop2026",
+      "containerId": "folder-06-stride",
+      "name": "[D-04] Fail-Closed - Crear Orden con product-service detenido (Esperado 503)",
+      "url": "http://localhost:8080/api/v1/orders",
+      "method": "POST",
+      "sortNum": 70500,
+      "created": "2026-12-10T15:10:00.000Z",
+      "modified": "2026-12-10T15:10:00.000Z",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"observations\": \"Prueba de caída de Product Service\",\n  \"items\": [\n    {\n      \"productId\": \"REEMPLAZAR_UUID_PRODUCTO\",\n      \"quantity\": 1\n    }\n  ]\n}",
         "form": []
       },
       "auth": { "type": "bearer", "bearer": "PEGAR_AQUI_TOKEN_CLIENTE_MGOMEZ" }
