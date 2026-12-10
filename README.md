@@ -9,9 +9,7 @@ Proyecto de evaluación conjunta de **Software Seguro** centrado en el desarroll
 | Integrante | Usuario / Contacto | Aportes Técnicos en el Proyecto |
 |---|---|---|
 | **Juan Diego Quimbiulco Carrión** | `@Jdquimbiulco` (`juandiegoq21@gmail.com`) | Diseño e implementación de `Order Service` en Spring Boot 3.4 / Java 21, esquema MySQL 8.4 con restricciones `CHECK`/`UNIQUE`/`FK` y mínimo privilegio (`order_user`), bitácora inmutable `order_audit_logs`, integración con `API Gateway` y `compose.yaml`. |
-| **Pablo Zurita** | `@integrante2` | Modelado de amenazas STRIDE (24 escenarios con asociación CWE), integración de endpoints internos S2S (`X-Internal-Api-Key` en tiempo constante) en `User Service` y `Product Service`, seeds coherentes entre microservicios, colecciones Postman/Thunder Client y suite Shift-Left de pruebas automatizadas. |
-
-> *Nota: Actualizar el nombre y usuario de GitHub del segundo integrante en la tabla superior antes de publicar la entrega final.*
+| **Pablo Zurita** | `@zurupe(pablozurita.jr@outlook.com` | Modelado de amenazas STRIDE (24 escenarios con asociación CWE), integración de endpoints internos S2S (`X-Internal-Api-Key` en tiempo constante) en `User Service` y `Product Service`, seeds coherentes entre microservicios, colecciones Postman/Thunder Client y suite Shift-Left de pruebas automatizadas. |
 
 ---
 
@@ -89,7 +87,7 @@ Cuando `ENABLE_SEED=true` (valor por defecto en `compose.yaml`), Docker respeta 
 | `amendoza` | `ClaveSegura2026!` | `OPERADOR` | Gestión operativa de catálogo, listado global de órdenes y auditoría. |
 | `cvega` | `ClaveSegura2026!` | `CLIENTE`, `OPERADOR` | Pruebas de usuario con múltiples roles activos. |
 | `mgomez` | `ClaveSegura2026!` | `CLIENTE` | Creación y consulta de órdenes propias. |
-| `lcastro` | `ClaveSegura2026!` | `CLIENTE` | Pruebas de aislamiento horizontal BOLA/IDOR frente a órdenes de `mgomez`. |
+| `lcastro` | `ClaveSegura2026!` | `CLIENTE` | Creación y consulta de órdenes propias. |
 
 ---
 
@@ -175,7 +173,51 @@ curl -s -X POST http://localhost:8080/api/v1/orders \
 
 ---
 
-## 5. Ejecución de Pruebas Automatizadas y Documentación Adicional
+## 5. Modelado de Amenazas STRIDE y Controles de Seguridad
+
+El análisis formal de amenazas, activos, límites de confianza, asociaciones CWE y controles de mitigación se encuentra documentado en **[STRIDE.md](./STRIDE.md)**.
+
+El documento contiene:
+
+- Arquitectura del sistema y puntos de entrada expuestos.
+- Activos críticos de identidad, órdenes, productos y auditoría.
+- **24 amenazas** organizadas por las categorías STRIDE: Suplantación (`S`), Manipulación (`T`), Repudio (`R`), Divulgación de información (`I`), Denegación de servicio (`D`) y Elevación de privilegios (`E`).
+- Asociación con identificadores **MITRE CWE**.
+- Controles implementados, evidencia de código y pruebas esperadas.
+- Relación con **NIST SP 800-207** y **NIST SP 800-218 SSDF**.
+
+### Uso del modelado para validar el proyecto
+
+1. Seleccione una amenaza en la [matriz completa de STRIDE](./STRIDE.md#2-matriz-completa-de-amenazas-stride-y-asociación-cwe-24-amenazas).
+2. Abra el Swagger correspondiente:
+   - [User Service](http://localhost:3001/docs)
+   - [Product Service](http://localhost:8000/docs)
+   - [Order Service](http://localhost:8001/docs)
+3. Inicie sesión en `/api/v1/auth/login`, copie el `accessToken` y úselo con **Authorize** en Swagger.
+4. Ejecute la prueba descrita en la columna **Prueba y resultado esperado** del documento STRIDE.
+5. Compare el código HTTP, el cuerpo de la respuesta y los encabezados HTTP con el control esperado.
+6. Capture la petición y la respuesta de Swagger como evidencia.
+
+Ejemplos representativos:
+
+- **S-03** — Suplantación del propietario al crear una orden para otro usuario.
+- **T-01** — Manipulación de precios enviados por el cliente.
+- **E-01** — Acceso horizontal BOLA/IDOR a una orden ajena.
+- **E-02** — Ejecución de operaciones administrativas por un usuario `CLIENTE`.
+- **R-03** — Integridad y trazabilidad de la bitácora de auditoría.
+- **D-02** — Limitación de paginación y consumo de recursos.
+
+Para obtener resultados automáticos adicionales:
+
+```bash
+python3 scripts/verify_e2e.py
+```
+
+Los resultados de Swagger y las pruebas automatizadas deben documentarse en [docs/Evidencias_Pruebas.md](./docs/Evidencias_Pruebas.md).
+
+---
+
+## 6. Ejecución de Pruebas Automatizadas y Documentación Adicional
 
 1. **Suite completa en vivo (E2E + 24 controles STRIDE + Seeds + Restricciones SQL `CHECK`/`UNIQUE`/`FK` + Rollback + Mínimo Privilegio `order_user`):**
    ```bash
@@ -187,7 +229,7 @@ curl -s -X POST http://localhost:8080/api/v1/orders \
    docker run --rm -v "$PWD/order-service":/app -w /app maven:3.9-eclipse-temurin-21-alpine mvn -B test
    ```
 3. **Documentación y Evidencias Adjuntas:**
-   - **Modelado STRIDE + CWE:** `STRIDE.md`
+   - **Modelado STRIDE + CWE:** [STRIDE.md](./STRIDE.md)
    - **Evidencias reproducibles de pruebas:** `docs/Evidencias_Pruebas.md`
    - **Swagger UI interactivo:** User Service (`http://localhost:3001/docs`), Product Service (`http://localhost:8000/docs`), Order Service (`http://localhost:8001/docs`)
    - **Colecciones API:** `docs/postman-collection_SecureShop.json` (35 peticiones STRIDE en formato Postman 2.1.0, importable en Thunder Client y Postman; ver `docs/Guia_Pruebas_ThunderClient.md`), `docs/thunder-collection_SecureShop.json` (formato nativo de Thunder Client) y `docs/SecureShop.postman_collection.json` + `docs/Guia_Pruebas_Postman.md` (flujo funcional en Postman)
